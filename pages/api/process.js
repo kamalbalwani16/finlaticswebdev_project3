@@ -1,6 +1,6 @@
 import prisma from "../../lib/db";
 import { chunkText } from "../../lib/chunker";
-import { embed } from "../../lib/embedder";
+import { embedBatch } from "../../lib/embedder";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -30,7 +30,8 @@ export default async function handler(req, res) {
       });
     }
 
-    const chunks = chunkText(document.content, 500, 50);
+    // 500-token chunks with 100-token overlap
+    const chunks = chunkText(document.content, 500, 100);
 
     if (chunks.length === 0) {
       return res.status(400).json({
@@ -44,27 +45,34 @@ export default async function handler(req, res) {
       },
     });
 
-    for (const content of chunks) {
-      const embedding = await embed(content);
+    // Process embeddings in batches to reduce processing time
+    const batchSize = 20;
 
-      const vector = `[${embedding.join(",")}]`;
+    for (let i = 0; i < chunks.length; i += batchSize) {
+      const batch = chunks.slice(i, i + batchSize);
+      const embeddings = await embedBatch(batch);
 
-      await prisma.$executeRawUnsafe(
-        `
-        INSERT INTO "Chunk" ("content", "embedding", "documentId")
-        VALUES ($1, $2::vector, $3)
-        `,
-        content,
-        vector,
-        document.id
-      );
+      for (let j = 0; j < batch.length; j++) {
+        const vector = `[${embeddings[j].join(",")}]`;
+
+        await prisma.$executeRawUnsafe(
+          `
+          INSERT INTO "Chunk" ("content", "embedding", "documentId")
+          VALUES ($1, $2::vector, $3)
+          `,
+          batch[j],
+          vector,
+          document.id
+        );
+      }
     }
 
     return res.status(200).json({
       message: "Document embedded and stored successfully",
       documentId: document.id,
       chunksCreated: chunks.length,
-      dimensions: 384,
+      dimensions: 1536,
+      embeddingModel: "text-embedding-3-small",
     });
   } catch (error) {
     console.error("Processing error:", error);

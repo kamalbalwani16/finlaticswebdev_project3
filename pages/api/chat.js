@@ -10,7 +10,7 @@ export default async function handler(req, res) {
   }
 
   try {
-    const { query } = req.body;
+    const { query, documentId } = req.body;
 
     if (!query || typeof query !== "string") {
       return res.status(400).json({
@@ -18,16 +18,22 @@ export default async function handler(req, res) {
       });
     }
 
+    if (!documentId || Number.isNaN(Number(documentId))) {
+      return res.status(400).json({
+        error: "documentId is required",
+      });
+    }
+
     // 1. Embed the user's question
     const queryEmbedding = await embed(query);
 
-    // 2. Search the vector database
-    const results = await search(queryEmbedding, 5);
+    // 2. Search only within the selected document
+    const results = await search(queryEmbedding, 5, documentId);
 
     if (results.length === 0) {
       return res.status(200).json({
         answer:
-          "I don't have enough information in the uploaded documents.",
+          "I don't have enough information in the uploaded document.",
         sources: [],
       });
     }
@@ -40,7 +46,7 @@ export default async function handler(req, res) {
       )
       .join("\n\n");
 
-    // 4. Generate answer using local Ollama
+    // 4. Generate answer using the configured LLM
     const answer = await getAnswer(query, context);
 
     return res.status(200).json({

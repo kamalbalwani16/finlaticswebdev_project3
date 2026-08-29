@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { useRouter } from "next/router";
+import ChunkSourceList from "../../components/ChunkSourceList";
 
 const ChatDocPage = () => {
   const router = useRouter();
@@ -14,7 +15,7 @@ const ChatDocPage = () => {
 
     const question = query.trim();
 
-    if (!question || loading) {
+    if (!question || loading || !docId) {
       return;
     }
 
@@ -52,6 +53,7 @@ const ChatDocPage = () => {
         {
           role: "assistant",
           content: data.answer,
+          sources: data.sources || [],
         },
       ]);
     } catch (error) {
@@ -60,6 +62,7 @@ const ChatDocPage = () => {
         {
           role: "assistant",
           content: `Error: ${error.message}`,
+          sources: [],
         },
       ]);
     } finally {
@@ -111,6 +114,10 @@ const ChatDocPage = () => {
             <p style={{ whiteSpace: "pre-wrap" }}>
               {message.content}
             </p>
+
+            {message.role === "assistant" && (
+              <ChunkSourceList sources={message.sources || []} />
+            )}
           </div>
         ))}
 

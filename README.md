@@ -1,346 +1,378 @@
-﻿# Project 3 - AI RAG Document Chatbot
+﻿# \# Project 3 - AI RAG Document Chatbot
 
-A full-stack Retrieval-Augmented Generation (RAG) chatbot that allows users to upload PDF documents, process them into searchable chunks, retrieve relevant information using vector similarity search, and generate answers using an LLM.
+# 
 
-## Live Demo
-
-Vercel Deployment:
-Add your final Vercel URL here.
-
-GitHub Repository:
-https://github.com/kamalbalwani16/finlaticswebdev_project3
-
-## Project Overview
-
-This project demonstrates an end-to-end RAG pipeline.
-
-Users can upload a PDF document and ask questions about its contents. The application:
-
-1. Extracts text from the uploaded PDF.
-2. Splits the text into smaller chunks.
-3. Generates local vector embeddings.
-4. Stores embeddings in PostgreSQL with pgvector.
-5. Performs vector similarity search.
-6. Retrieves relevant document chunks.
-7. Sends the retrieved context to an LLM.
-8. Generates a grounded answer based on the uploaded document.
-
-## RAG Architecture
-
-PDF Upload
-    |
-PDF Text Extraction
-    |
-Text Chunking
-    |
-Local Embeddings
-    |
-Supabase PostgreSQL + pgvector
-    |
-Vector Similarity Search
-    |
-Relevant Document Chunks
-    |
-LLM
-    |
-Grounded Answer
-
-## Tech Stack
-
-### Frontend
-
-- Next.js 14
-- React
-- JavaScript
+# A full-stack Retrieval-Augmented Generation (RAG) chatbot that allows users to upload PDF documents, process them into searchable chunks, retrieve relevant information using vector similarity search, and generate grounded answers using an LLM.
 
-### Backend
+# 
 
-- Next.js API Routes
-- Node.js
+# \## Live Demo
 
-### Database
+# 
 
-- Supabase PostgreSQL
-- pgvector
-- Prisma
+# \*\*Vercel Deployment:\*\*
 
-### Embeddings
+# https://finlaticswebdev-project3-six.vercel.app/
 
-- @xenova/transformers
-- Local 384-dimensional embeddings
+# 
 
-### LLM Providers
+# \*\*GitHub Repository:\*\*
 
-The application supports three LLM providers:
+# https://github.com/kamalbalwani16/finlaticswebdev\_project3
 
-- Gemini - cloud provider used for the deployed application
-- Ollama - local provider using llama3.2:3b
-- Claude - Anthropic API integration
+# 
 
-The active provider is selected using:
+# \## Features
 
-LLM_PROVIDER=gemini
+# 
 
-## Project Structure
+# \* PDF document upload
 
-finlaticswebdev_project3/
-|
-+-- components/
-|   +-- ChatMessage.jsx
-|   +-- ChunkSourceList.jsx
-|   +-- DocumentCard.jsx
-|   +-- PdfUploader.jsx
-|
-+-- lib/
-|   +-- chunker.js
-|   +-- claude.js
-|   +-- claudeRAG.js
-|   +-- db.js
-|   +-- embedder.js
-|   +-- gemini.js
-|   +-- ollama.js
-|   +-- vectorSearch.js
-|
-+-- pages/
-|   +-- api/
-|   |   +-- auth/
-|   |   +-- chat.js
-|   |   +-- process.js
-|   |   +-- upload.js
-|   |
-|   +-- chat/
-|   |   +-- [docId].js
-|   |
-|   +-- documents.js
-|   +-- index.js
-|
-+-- prisma/
-|   +-- schema.prisma
-|
-+-- sql/
-|   +-- enable-pgvector.sql
-|
-+-- package.json
-+-- README.md
-+-- TUTORIAL.md
+# \* PDF text extraction
 
-## Environment Variables
+# \* Automatic text chunking
 
-Create a .env.local file:
+# \* Local semantic embeddings using `all-MiniLM-L6-v2`
 
-DATABASE_URL=your_supabase_pooler_url
-DIRECT_URL=your_supabase_direct_url
-GEMINI_API_KEY=your_gemini_api_key
-LLM_PROVIDER=gemini
+# \* PostgreSQL database with `pgvector`
 
-### Optional Claude
+# \* Document-specific vector similarity search
 
-If Claude API access is available:
+# \* Retrieval-Augmented Generation (RAG)
 
-ANTHROPIC_API_KEY=your_anthropic_api_key
+# \* Gemini-powered answer generation
 
-### Local Ollama
+# \* Source and relevance display
 
-Ollama does not require an API key.
+# \* Grounded responses using uploaded document context
 
-Run:
+# \* Support for Gemini, Claude, and local Ollama as LLM providers
 
-ollama run llama3.2:3b
+# 
 
-Then use:
+# \## Tech Stack
 
-LLM_PROVIDER=ollama
+# 
 
-## Installation
+# \* Next.js 14
 
-Clone the repository:
+# \* React
 
-git clone https://github.com/kamalbalwani16/finlaticswebdev_project3.git
+# \* PostgreSQL
 
-cd finlaticswebdev_project3
+# \* Supabase
 
-Install dependencies:
+# \* Prisma
 
-npm install
+# \* pgvector
 
-Generate Prisma Client:
+# \* Xenova Transformers
 
-npx prisma generate
+# \* Gemini API
 
-Push the Prisma schema:
+# \* Claude API
 
-npx prisma db push
+# \* Ollama
 
-## Run Locally
+# \* pdf-parse
 
-Start the development server:
+# 
 
-npm run dev
+# \## RAG Pipeline
 
-Open:
+# 
 
-http://localhost:3000
+# ```text
 
-## Using the Application
+# PDF Upload
 
-### 1. Upload a PDF
+# &#x20;   ↓
 
-Open:
+# PDF Text Extraction
 
-/documents
+# &#x20;   ↓
 
-Upload a PDF document.
+# Text Chunking
 
-### 2. Process the Document
+# &#x20;   ↓
 
-The application extracts PDF text, creates chunks, generates embeddings, and stores them in the vector database.
+# Local Embeddings
 
-### 3. Open Chat
+# &#x20;   ↓
 
-Open the processed document chat page.
+# PostgreSQL + pgvector
 
-### 4. Ask Questions
+# &#x20;   ↓
 
-Example:
+# Vector Similarity Search
 
-What is this document about?
+# &#x20;   ↓
 
-Another example:
+# Relevant Document Chunks
 
-What is the Day-End Summary feature designed to solve?
+# &#x20;   ↓
 
-The chatbot retrieves relevant document chunks and generates an answer from that context.
+# Gemini / Claude / Ollama
 
-## API Endpoints
+# &#x20;   ↓
 
-### Upload Document
+# Grounded Answer + Sources
 
-POST /api/upload
+# ```
 
-Uploads a PDF document.
+# 
 
-### Process Document
+# \## How It Works
 
-POST /api/process
+# 
 
-Processes the uploaded document and generates embeddings.
+# 1\. The user uploads a PDF document.
 
-### Chat
+# 2\. The application extracts the text from the PDF.
 
-POST /api/chat
+# 3\. The extracted text is divided into smaller chunks.
 
-Example request:
+# 4\. Each chunk is converted into a 384-dimensional embedding using `all-MiniLM-L6-v2`.
 
-{
-  "query": "What is this document about?"
-}
+# 5\. The chunks and embeddings are stored in PostgreSQL using `pgvector`.
 
-## Vector Search
+# 6\. When the user asks a question, the question is converted into an embedding.
 
-Document chunks are converted into 384-dimensional embeddings using a local embedding model.
+# 7\. The application searches for the most relevant chunks from the selected document.
 
-The embeddings are stored in PostgreSQL using pgvector.
+# 8\. The retrieved context is provided to the configured LLM.
 
-The application performs similarity search to retrieve the most relevant chunks for each user query.
+# 9\. The LLM generates an answer using only the retrieved document context.
 
-The retrieved context is then provided to the selected LLM.
+# 10\. The retrieved sources and relevance scores are displayed with the answer.
 
-## LLM Provider Selection
+# 
 
-### Gemini
+# \## Environment Variables
 
-LLM_PROVIDER=gemini
+# 
 
-Recommended for the deployed application.
+# Create a `.env` or `.env.local` file with the required environment variables:
 
-### Ollama
+# 
 
-LLM_PROVIDER=ollama
+# ```env
 
-Requires Ollama running locally:
+# DATABASE\_URL=your\_database\_url
 
-ollama run llama3.2:3b
+# DIRECT\_URL=your\_direct\_database\_url
 
-### Claude
+# GEMINI\_API\_KEY=your\_gemini\_api\_key
 
-LLM_PROVIDER=claude
+# LLM\_PROVIDER=gemini
 
-Requires:
+# ```
 
-ANTHROPIC_API_KEY=your_anthropic_api_key
+# 
 
-## Deployment
+# Never commit secret API keys or database credentials to GitHub.
 
-The application can be deployed to Vercel.
+# 
 
-Required Vercel environment variables:
+# \## Local Development
 
-DATABASE_URL
-DIRECT_URL
-GEMINI_API_KEY
-LLM_PROVIDER
+# 
 
-Recommended production configuration:
+# Install dependencies:
 
-LLM_PROVIDER=gemini
+# 
 
-Ollama is intended for local development because a locally running Ollama server is not directly available to a Vercel deployment.
+# ```bash
 
-## Testing
+# npm install
 
-### Test local embeddings
+# ```
 
-node -e "const {embed}=require('./lib/embedder'); embed('This is a test.').then(v=>console.log('Embedding dimensions:',v.length))"
+# 
 
-Expected:
+# Generate Prisma Client:
 
-Embedding dimensions: 384
+# 
 
-### Test Chat API
+# ```bash
 
-PowerShell:
+# npx prisma generate
 
-$body = @{ query = "What is this document about?" } | ConvertTo-Json
+# ```
 
-Invoke-RestMethod -Uri "http://localhost:3000/api/chat" -Method POST -ContentType "application/json" -Body $body
+# 
 
-## Security
+# Sync the database:
 
-Never commit secrets to GitHub.
+# 
 
-Keep these files local:
+# ```bash
 
-.env
-.env.local
+# npx prisma db push
 
-API keys and database credentials should be stored using environment variables.
+# ```
 
-## Key Features
+# 
 
-- PDF document upload
-- PDF text extraction
-- Automatic document chunking
-- Local vector embeddings
-- 384-dimensional embeddings
-- PostgreSQL + pgvector
-- Semantic similarity search
-- Retrieval-Augmented Generation
-- Gemini integration
-- Ollama local integration
-- Claude integration
-- Next.js API routes
-- Vercel deployment
+# Start the development server:
 
-## Documentation
+# 
 
-Detailed setup and implementation instructions are available in:
+# ```bash
 
-TUTORIAL.md
+# npm run dev
 
-## Project
+# ```
 
-Finlatics Web Development - Project 3
+# 
 
-GitHub:
+# Then open:
 
-https://github.com/kamalbalwani16/finlaticswebdev_project3
+# 
+
+# ```text
+
+# http://localhost:3000
+
+# ```
+
+# 
+
+# \## Project Structure
+
+# 
+
+# ```text
+
+# components/
+
+# &#x20; ChatMessage.jsx
+
+# &#x20; ChunkSourceList.jsx
+
+# &#x20; DocumentCard.jsx
+
+# &#x20; PdfUploader.jsx
+
+# 
+
+# lib/
+
+# &#x20; chunker.js
+
+# &#x20; claude.js
+
+# &#x20; claudeRAG.js
+
+# &#x20; db.js
+
+# &#x20; embedder.js
+
+# &#x20; gemini.js
+
+# &#x20; ollama.js
+
+# &#x20; vectorSearch.js
+
+# 
+
+# pages/
+
+# &#x20; index.js
+
+# &#x20; documents.js
+
+# &#x20; chat/\[docId].js
+
+# &#x20; api/
+
+# &#x20;   chat.js
+
+# &#x20;   process.js
+
+# &#x20;   upload.js
+
+# 
+
+# prisma/
+
+# &#x20; schema.prisma
+
+# 
+
+# sql/
+
+# &#x20; enable-pgvector.sql
+
+# ```
+
+# 
+
+# \## LLM Providers
+
+# 
+
+# The application supports multiple LLM providers through the `LLM\_PROVIDER` environment variable.
+
+# 
+
+# \### Gemini
+
+# 
+
+# ```env
+
+# LLM\_PROVIDER=gemini
+
+# ```
+
+# 
+
+# \### Claude
+
+# 
+
+# ```env
+
+# LLM\_PROVIDER=claude
+
+# ```
+
+# 
+
+# \### Ollama
+
+# 
+
+# ```env
+
+# LLM\_PROVIDER=ollama
+
+# ```
+
+# 
+
+# Gemini is used as the default provider when `LLM\_PROVIDER` is not specified.
+
+# 
+
+# \## Project Status
+
+# 
+
+# The RAG document chatbot is fully deployed and available through the live Vercel demo.
+
+# 
+
+# \*\*Live Demo:\*\*
+
+# https://finlaticswebdev-project3-six.vercel.app/
+
+# 
+
+# \*\*Repository:\*\*
+
+# https://github.com/kamalbalwani16/finlaticswebdev\_project3
+
+
+
